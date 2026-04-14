@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Navy Calculator</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #0a1f44; /* dark navy background */
+        font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+        background: #112d5c;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        width: 260px;
+    }
+
+    .display {
+        background: #0c254d;
+        color: #fff;
+        font-size: 2rem;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: right;
+        margin-bottom: 15px;
+        overflow-x: auto;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    button {
+        height: 50px;
+        border-radius: 50%;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        background: #1c3f7a;
+        color: white;
+        box-shadow: inset 0 -3px 5px rgba(0,0,0,0.3),
+                    0 3px 5px rgba(0,0,0,0.3);
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #2a5bb5;
+    }
+
+    .operator {
+        background: #2a5bb5;
+    }
+
+    .operator:hover {
+        background: #3d73d1;
+    }
+
+    .wide {
+        grid-column: span 4;
+        border-radius: 25px;
+    }
+
+    .footer {
+        margin-top: 15px;
+        text-align: center;
+        color: #ccc;
+        font-size: 0.9rem;
+        padding: 10px;
+        background: #0c254d;
+        border-radius: 15px;
+    }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+        <button onclick="press(7)">7</button>
+        <button onclick="press(8)">8</button>
+        <button onclick="press(9)">9</button>
+        <button class="operator" onclick="press('+')">+</button>
+
+        <button onclick="press(4)">4</button>
+        <button onclick="press(5)">5</button>
+        <button onclick="press(6)">6</button>
+        <button class="operator" onclick="press('-')">-</button>
+
+        <button onclick="press(1)">1</button>
+        <button onclick="press(2)">2</button>
+        <button onclick="press(3)">3</button>
+        <button class="operator" onclick="press('*')">×</button>
+
+        <button onclick="press('A')">A</button>
+        <button onclick="press('B')">B</button>
+        <button class="operator" onclick="press('/')">÷</button>
+        <button class="operator" onclick="calculate()">=</button>
+
+        <button class="wide" onclick="clearDisplay()">Clear</button>
+    </div>
+
+    <div class="footer">Press A or B</div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function press(value) {
+    if (display.innerText === "0") {
+        display.innerText = value;
+    } else {
+        display.innerText += value;
+    }
+}
+
+function clearDisplay() {
+    display.innerText = "0";
+}
+
+function calculate() {
+    try {
+        display.innerText = eval(display.innerText
+            .replace('×','*')
+            .replace('÷','/'));
+    } catch {
+        display.innerText = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
